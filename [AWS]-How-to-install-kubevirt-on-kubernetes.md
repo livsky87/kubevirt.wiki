@@ -55,6 +55,14 @@ make docker
 ### deploy kubevirt
 ***
 
+* Setup Node
+
+ * In every your nodes..
+```
+sudo apt-get update
+sudo apt-get install qemu-system-x86 libvirt-bin
+```
+
 * Edit hack/config.sh
 
 ```
