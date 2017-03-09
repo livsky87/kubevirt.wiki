@@ -1,14 +1,16 @@
+
+
 ### Install go language
 ***
 
-install go packages
+* Install go packages
 
 ```
 wget https://storage.googleapis.com/golang/go1.8.linux-amd64.tar.gz
 sudo tar -C /usr/local -xzf go1.8.linux-amd64.tar.gz
 ```
 
-set environment for go language
+* Set environment for go language
 
 ```
 cat << 'EOF' >> ~/.bashrc
@@ -20,7 +22,11 @@ EOF
 source ~/.bashrc
 ```
 
-download kubevirt source
+
+### Set up for kubevirt
+***
+
+* Download kubevirt source
 
 ```
 mkdir -p $GOPATH
@@ -29,7 +35,7 @@ go get -u github.com/kardianos/govendor
 git clone https://github.com/kubevirt/kubevirt.git $GOPATH/src/kubevirt.io/kubevirt
 ```
 
-install packages for build step
+* Install packages for build step
 
 ```
 sudo apt-get install libvirt-dev python-pip docker.io
@@ -39,9 +45,38 @@ sudo gpasswd -a ${USER} docker
 sudo service docker restart
 ```
 
-build
+* Build
 
 ```
 cd $GOPATH/src/kubevirt.io/kubevirt
 make docker
+```
+
+### deploy kubevirt
+***
+
+* Edit hack/config.sh
+
+```
+docker_prefix="<<CONTAINER IMAGE PATH>>"
+master_ip="<<KUBERNETES MASTER IP>>"
+```
+
+* Build Manifests
+
+```
+./hack/build-manifests.sh
+```
+
+* Deploy kubevirt
+
+```
+kubectl create -f manifests/haproxy.yaml
+kubectl create -f manifests/migration-resource.yaml
+kubectl create -f manifests/vm-resource.yaml
+kubectl create -f manifests/iscsi-demo-target.yaml
+kubectl create -f manifests/squid.yaml
+kubectl create -f manifests/virt-api.yaml
+kubectl create -f manifests/virt-controller.yaml
+kubectl create -f manifests/virt-handler.yaml
 ```
