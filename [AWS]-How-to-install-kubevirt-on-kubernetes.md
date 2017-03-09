@@ -32,8 +32,11 @@ git clone https://github.com/kubevirt/kubevirt.git $GOPATH/src/kubevirt.io/kubev
 install packages for build step
 
 ```
-sudo apt-get install libvirt-dev python-pip
+sudo apt-get install libvirt-dev python-pip docker.io
 sudo pip install j2cli
+
+sudo gpasswd -a ${USER} docker
+sudo service docker restart
 ```
 
 build
