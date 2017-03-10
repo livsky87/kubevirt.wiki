@@ -52,7 +52,7 @@ cd $GOPATH/src/kubevirt.io/kubevirt
 make docker
 ```
 
-### deploy kubevirt
+### Deploy kubevirt
 ***
 
 * Setup Node
