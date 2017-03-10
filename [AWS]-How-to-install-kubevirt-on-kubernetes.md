@@ -75,7 +75,7 @@ master_ip="<<KUBERNETES MASTER IP>>"
 * Build Manifests
 
 ```
-./hack/build-manifests.sh
+make manifests
 ```
 
 * Deploy kubevirt
