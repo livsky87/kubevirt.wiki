@@ -61,6 +61,8 @@ make docker
 ```
 sudo apt-get update
 sudo apt-get install qemu-system-x86 libvirt-bin
+
+sudo ln -s /usr/bin/qemu-system-x86_64 /usr/local/bin/qemu-x86_64
 ```
 
 * Edit hack/config.sh
