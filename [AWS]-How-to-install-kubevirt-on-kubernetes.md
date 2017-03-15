@@ -57,12 +57,38 @@ make docker
 
 * Setup Node
 
- * In every your nodes..
+  * In every your nodes..
 ```
 sudo apt-get update
-sudo apt-get install qemu-system-x86 libvirt-bin
+sudo apt-get install qemu-system-x86 libvirt-bin cgroup-tools
 
-sudo ln -s /usr/bin/qemu-system-x86_64 /usr/local/bin/qemu-x86_64
+sudo gpasswd -a ${USER} docker
+sudo service docker restart
+
+# You need 'qemu-kube' built from kubevirt build steps.
+sudo ln -s $HOME/qemu-kube /usr/local/bin/qemu-x86_64
+
+sudo su - root
+
+echo "cgroup_controllers = [ ]" >> /etc/libvirt/qemu.conf
+
+cat << EOT >>/etc/libvirt/libvirtd.conf
+listen_tcp = 1
+tcp_port = "16509"
+auth_tcp = "none"
+listen_addr = "0.0.0.0"
+listen_tls = 0
+EOT
+
+sed -i '/^auth_unix_rw/c\auth_unix_rw="none"' /etc/libvirt/libvirtd.conf
+systemctl restart libvirtd
+systemctl enable libvirtd
+
+cat >> /etc/sudoers.d/55-kubevirt <<EOF
+Defaults !requiretty
+Defaults closefrom_override
+EOF
+
 ```
 
 * Edit hack/config.sh
